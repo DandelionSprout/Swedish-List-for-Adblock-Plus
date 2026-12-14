@@ -859,6 +859,12 @@ def prepare_abp(lines) -> str:
            line
         )
 
+        line = re.sub(
+           r"^[/|].*engage.*$",
+           "",
+           line
+        )
+
         if is_supported_abp(line) and not line == '':
             text += line + '\n'
 
